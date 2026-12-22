@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Five Nights at Major Combs</title>
-<meta name="claude:search" content="Website of Mariner Studios and its horror game Five Nights at Major Combs. Dark, red-lit studio site with a rotating picture at the top, latest news and an about section, a games page with covers to pick from, and a page for the game with a teaser video and screenshots that enlarge.">
 <meta name="description" content="Five Nights at Major Combs is a night-shift survival horror game for Windows by Mariner Studios.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:wght@400;600&display=swap">
@@ -180,13 +179,14 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
 .info{background:linear-gradient(#4a0b07,#1a0403 70%);padding:96px 24px 100px}
 .info>div{max-width:1280px;margin:auto}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-bottom:96px}
-.pair video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.pair iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#000}
 .pair h2{font-size:clamp(36px,3.4vw,48px);margin-bottom:16px}.pair p{color:#eee3db;line-height:1.75;margin-bottom:24px}
 .pair small{display:block;margin-top:12px;font-size:15px;color:#d9b8b0}
 .two{display:flex;flex-wrap:wrap;gap:12px}.btn.line{background:none;color:#fff}.btn.line:hover{background:#fff;color:#000}
 .pics{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
 .pics button{flex:0 0 calc((100% - 30px)/3);padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden}
 .pics img{aspect-ratio:16/9;object-fit:cover;transition:transform .6s}.pics button:hover img{transform:scale(1.06)}
+.pics.old img{aspect-ratio:4/3}
 @media(max-width:760px){
  .big-banner{height:560px}.big-banner img{height:74%;object-position:79% 50%}
  .big-banner:not(.fade){height:auto;padding:var(--head) 0 20px}.big-banner:not(.fade) img{height:auto}
@@ -206,17 +206,17 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
   <div class="words"><h1>Five Nights at Major Combs'</h1><p class="rem">REMASTERED</p></div></div>
  <section class="info"><div>
   <div class="pair">
-   <video controls playsinline preload="metadata" poster="img/teaser.webp" src="video/teaser.mp4"></video>
+   <img src="img/teaser.webp" alt="Three soldiers staring out of the dark">
    <div><h2>Five Nights at Major Combs' Remastered</h2>
     <p>You're alone in a classroom with a laptop, a flashlight and a gas mask, and your shift runs from 12 AM to 6 AM. Watch twelve cameras, keep the music box wound and listen to the phone. Someone in the building knows you're there, and the door isn't locked.</p>
     <a class="btn" id="get">DOWNLOAD SOON</a><small id="getNote">For Windows</small></div>
   </div>
   <div class="pics">
-   <button><img src="img/office.webp" alt="The classroom at night, seen from behind a glowing laptop"></button>
-   <button><img src="img/hero-door.webp" alt="A flashlight beam on a half-open door with a soldier looking in"></button>
-   <button><img src="img/cam-auditorium.webp" alt="Dark auditorium on camera"></button>
-   <button><img src="img/cam-hall.webp" alt="Hallway with lockers on camera"></button>
-   <button><img src="img/cam-library.webp" alt="Dark library on camera"></button>
+   <button><img src="img/ss-office.webp" alt="The office at night, with the laptop open on the desk" loading="lazy"></button>
+   <button><img src="img/ss-sgtlong.webp" alt="Sergeant Long looking in at the door in the flashlight beam" loading="lazy"></button>
+   <button><img src="img/ss-media.webp" alt="The Media Center camera" loading="lazy"></button>
+   <button><img src="img/ss-tank.webp" alt="A tank in the classroom with its headlights on" loading="lazy"></button>
+   <button><img src="img/ss-general.webp" alt="A general on the phone by the fireplace" loading="lazy"></button>
   </div>
  </div></section>
 </div>
@@ -226,17 +226,17 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
  <div class="big-banner"><picture><source media="(max-width:760px)" srcset="img/og-mobile.webp"><img src="img/og-banner.webp" alt="Five Nights at Major Combs. Three men in dress uniform standing in the dark beside red glowing letters"></picture></div>
  <section class="info"><div>
   <div class="pair">
-   <img src="img/og-desk.webp" alt="A desk with a fan and crumpled papers in a dark classroom">
+   <iframe id="ogTrailer" src="https://www.youtube-nocookie.com/embed/la8KQHV4w9A?rel=0&amp;enablejsapi=1" title="Five Nights at Major Combs trailer" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
    <div><h2>Five Nights at Major Combs'</h2>
     <p>The one that started it all. This is the original game from 2026, built in Scratch before the Remastered version. You get one desk, one fan and twelve cameras. Wind the music box, watch the hole in the wall and hope your flashlight lasts until 6 AM.</p>
     <div class="two"><a class="btn" id="ogGet" href="https://drive.google.com/file/d/1_VuBX3v8QAhqKSvGI8OamCwVEfa5bcys/view?usp=sharing" target="_blank" rel="noopener">DOWNLOAD</a><a class="btn line" href="https://maybemat.github.io/Five-Nights-at-Major-Combs-2/" target="_blank" rel="noopener">PLAY IN BROWSER</a></div><small id="ogNote">For Windows, about 2 GB. The browser version may run slower.</small></div>
   </div>
-  <div class="pics">
-   <button><img src="img/og-library.webp" alt="A dark school library"></button>
-   <button><img src="img/og-hall.webp" alt="A long dark hallway"></button>
-   <button><img src="img/og-gym.webp" alt="A dark gym with orange cones"></button>
-   <button><img src="img/og-auditorium.webp" alt="An empty auditorium"></button>
-   <button><img src="img/og-desk.webp" alt="A desk with a fan in a dark classroom"></button>
+  <div class="pics old">
+   <button><img src="img/ogs-title.webp" alt="The title screen, with a red figure in the static" loading="lazy"></button>
+   <button><img src="img/ogs-office.webp" alt="The office, turned toward the door" loading="lazy"></button>
+   <button><img src="img/ogs-wall.webp" alt="The hole in the office wall" loading="lazy"></button>
+   <button><img src="img/ogs-yellow.webp" alt="The Yellow Gym camera" loading="lazy"></button>
+   <button><img src="img/ogs-blue.webp" alt="The Blue Gym camera, with a man in a red vest smiling into it" loading="lazy"></button>
   </div>
  </div></section>
 </div>
@@ -279,7 +279,7 @@ const tick=()=>{ head.classList.toggle('solid',scrollY>60);
 const go=()=>{ const h=location.hash.slice(1), next=h in PAGES?h:'home', moved=next!==page; page=next;
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+page); document.body.classList.toggle('sub-page',page!=='home');
  document.title=page==='home'?'Mariner Studios':PAGES[page]+' - Mariner Studios';
- if(page!=='five-nights-at-major-combs-remastered')$('#v-five-nights-at-major-combs-remastered video').pause();
+ if(page!=='five-nights-at-major-combs')$('#ogTrailer').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}','*');  // stop the trailer when you leave its page
  if(page!=='home'){mark('games');scrollTo({top:0,behavior:'instant'})}
  else if(moved||first){const t=h&&document.getElementById(h); if(t&&h!=='home')t.scrollIntoView({behavior:'instant'}); else if(moved)scrollTo({top:0,behavior:'instant'})}
  first=false; tick() };
