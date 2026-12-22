@@ -149,8 +149,9 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
 <div class="view" id="v-games" hidden>
 <style>
 .top{position:relative;margin-top:calc(-1*var(--head));height:404px;display:grid;place-items:center;overflow:hidden;background:#000;border-bottom:1px solid #5b1a14}
-.top img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 34%;filter:brightness(.62) sepia(.55) saturate(2.4) hue-rotate(-32deg)}
-.top h1{position:relative;margin-top:56px;font:400 clamp(66px,9.4vw,135px)/1 var(--display);letter-spacing:.1em;margin-right:-.1em;text-align:center;text-transform:uppercase;text-shadow:0 4px 30px #000}
+.top video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.94)}
+.top h1{position:relative;white-space:nowrap;align-self:end;margin-bottom:17px;font:400 clamp(66px,9.4vw,135px)/1 var(--display);letter-spacing:.1em;margin-right:-.1em;text-align:center;text-transform:uppercase;text-shadow:0 4px 30px #000}
+.credit{max-width:1200px;margin:34px auto 0;font-size:14px;color:#8f7d76}.credit a{color:inherit}
 .shelf{background:#000;padding:60px 24px 84px}
 .shelf>div{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .cover{position:relative;display:grid;place-items:center;overflow:hidden;background:#000;aspect-ratio:2.07;text-decoration:none;border:1px solid #3a1511}
@@ -159,14 +160,14 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
 a.cover:hover>img,a.cover:focus-visible>img{transform:scale(1.12);filter:brightness(.6)}
 a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
 @media(hover:none){.cover .btn{opacity:1;transform:none;align-self:end;margin-bottom:16px;min-height:44px;font-size:21px}}
-@media(max-width:760px){.top{height:300px}.top h1{margin-top:44px;letter-spacing:.06em;margin-right:-.06em}.shelf{padding:28px 16px 56px}.shelf>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top{height:300px}.top h1{margin-bottom:20px;letter-spacing:.06em;margin-right:-.06em}.shelf{padding:28px 16px 56px}.shelf>div{grid-template-columns:minmax(0,1fr)}}
 </style>
- <div class="top"><img src="img/hero-menu-t2.webp" alt=""><h1>Our games</h1></div>
+ <div class="top"><video id="tank" muted loop playsinline preload="none" poster="img/tank.webp" src="video/tank.mp4" aria-hidden="true"></video><h1>Our games</h1></div>
  <section class="shelf" aria-label="Games"><div>
   <!-- to add a game: copy one <a class="cover"> block, then change the link, picture and alt text -->
   <a class="cover" href="#five-nights-at-major-combs-remastered"><img src="img/game-cover.webp" alt="Five Nights at Major Combs' Remastered"><span class="btn">VISIT GAME</span></a>
   <a class="cover" href="#five-nights-at-major-combs"><img src="img/og-cover.webp" alt="Five Nights at Major Combs"><span class="btn">VISIT GAME</span></a>
- </div></section>
+ </div><p class="credit">Tank model: "M1A2 SEPV2 Abrams" by Muhamad Mirza Arrafi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, animated.</p></section>
 </div>
 
 <!-- ==================== THE GAME'S OWN PAGE ==================== -->
@@ -276,10 +277,14 @@ const PAGES={games:'Games','five-nights-at-major-combs-remastered':"Five Nights 
 const mark=h=>links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const tick=()=>{ head.classList.toggle('solid',scrollY>60);
  if(page!=='home')return; let k='home'; for(const id of ['home','news','about'])if($('#'+id).getBoundingClientRect().top<innerHeight*.4)k=id; mark(k)};
+/* Major's tank on the games page: starts from the beginning each visit. If it can't play by itself, it shows him facing you */
+const tank=$('#tank'), still=()=>{const s=()=>tank.currentTime=6.5; tank.preload='auto'; tank.readyState?s():tank.addEventListener('loadedmetadata',s,{once:true}); tank.load&&!tank.readyState&&tank.load()};
+const tankGo=fresh=>{ if(page!=='games')tank.pause(); else if(calm)still(); else if(fresh){if(tank.readyState)tank.currentTime=0; tank.play().catch(e=>{if(e.name==='NotAllowedError')still()})} };
 const go=()=>{ const h=location.hash.slice(1), next=h in PAGES?h:'home', moved=next!==page; page=next;
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+page); document.body.classList.toggle('sub-page',page!=='home');
  document.title=page==='home'?'Mariner Studios':PAGES[page]+' - Mariner Studios';
  if(page!=='five-nights-at-major-combs')$('#ogTrailer').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}','*');  // stop the trailer when you leave its page
+ tankGo(moved||first);
  if(page!=='home'){mark('games');scrollTo({top:0,behavior:'instant'})}
  else if(moved||first){const t=h&&document.getElementById(h); if(t&&h!=='home')t.scrollIntoView({behavior:'instant'}); else if(moved)scrollTo({top:0,behavior:'instant'})}
  first=false; tick() };
