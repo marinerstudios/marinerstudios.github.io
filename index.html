@@ -126,7 +126,17 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
  <h2>The latest news</h2>
  <div class="news">
   <article class="lead"><img src="img/news-multiplatform.webp" alt="A soldier on his phone, an officer with a controller and a man in a top hat on his laptop, all playing the game in front of a big screen" style="object-position:47% 50%">
-   <div><h3><a href="#multiplatform-support-is-in">Multiplatform support is in</a></h3><time datetime="2026-12-23">December 23, 2026</time><p>Play on the big screen with a controller, on your laptop or on your phone. The Remastered is out now for Windows, Mac and Android, and you can play it right in your browser.</p></div></article>
+   <div><h3><a href="#multiplatform-support-is-in">Multiplatform support is in</a></h3><time datetime="2026-12-23">December 23, 2026</time><p>Why stop the fright freight? Play Five Nights at Major Combs: Remastered anywhere you go with multiplatform compatibility for Windows, Mac, Android, and web browser!</p></div>
+   <template>
+    <p>Why stop the fright freight? Play Five Nights at Major Combs: Remastered anywhere you go with multiplatform compatibility for Windows, Mac, Android, and web browser!</p>
+    <p>The comfort compatibility doesn't end there, as our latest update introduces a new keybind feature across all versions. Simply enter <b>Main Menu &gt; Extra &gt; Controls</b> and click on the control you would like to adjust. Enter the key that you would like to replace the previous and you're all set. <b>This feature is not currently available for mobile devices.</b></p>
+    <div class="shots"><button><img src="img/keybind-pick.webp" alt="The Controls page with the gas mask's key box lit up red, waiting for a new key"></button><button><img src="img/keybind-done.webp" alt="The Controls page with the gas mask now on the F key"></button></div>
+    <h2>Q &amp; A</h2>
+    <p class="q">Q - Why do I receive a popup from Windows/MacBook security when I attempt to download the game?</p>
+    <p>A - As Mariner Studios is a small indie game developer, we cannot afford expensive official licensing rights, which results in an automatic security pop-up.</p>
+    <p class="q">Q - Why isn't any sound playing when I run the game on web browser?</p>
+    <p>A - If you're playing on a mobile device, ensure that Silent Mode is disabled / Ringer Mode is enabled.</p>
+   </template></article>
   <div class="items">
    <article><img src="img/controller.webp" alt="Controller diagram" style="object-fit:contain"><div><h3><a href="#controller-support-is-in">Controller support is in</a></h3><time datetime="2026-12">December 2026</time><p>Play the whole night from the couch. The button layout is in the controls menu.</p></div></article>
    <article><img src="img/hero-menu-t2.webp" alt="Three soldiers in the dark" style="object-position:72% 50%"><div><h3><a href="#custom-night-has-its-own-endings">Custom Night has its own endings</a></h3><time datetime="2026-12">December 2026</time><p>Set everyone's level yourself. What you see at 6 AM depends on how far you pushed it.</p></div></article>
@@ -180,10 +190,12 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
 <style>
 .story-top{margin-top:calc(-1*var(--head));padding:calc(var(--head) + 46px) 24px 60px;background:#000 radial-gradient(90% 130% at 50% 0,#4a0b07,transparent 75%);border-bottom:1px solid #8a2a22;text-align:center}
 .story-top h1{max-width:900px;margin:0 auto 12px;font:400 clamp(42px,5vw,68px)/1.05 var(--display);letter-spacing:.02em;text-transform:uppercase}
-.story{max-width:868px;margin:auto;padding:52px 24px 90px}.story::after{content:"";display:block;clear:both}
-.story img{float:left;width:min(418px,50%);height:auto;margin:4px 28px 18px 0;background:#000}
-.story p{margin-bottom:16px;color:#e6dcd4;font-size:20px;line-height:1.65}.story h2{margin:26px 0 12px;font-size:36px}
-@media(max-width:700px){.story-top{padding-bottom:36px}.story{padding:28px 16px 60px}.story img{float:none;width:100%;margin:0 0 22px}}
+.story{max-width:1128px;margin:auto;padding:52px 24px 90px}.story::after{content:"";display:block;clear:both}
+.story>img{float:left;width:min(620px,58%);height:auto;margin:4px 28px 18px 0;background:#000;border:1px solid #fff}
+.story p{margin-bottom:16px;color:#e6dcd4;font-size:20px;line-height:1.65}.story h2{margin:34px 0 14px;font-size:42px}
+.story b{color:#fff}.story .q{margin:26px 0 6px;color:#fff;font-weight:600}
+.story .shots{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:14px}.story .shots button{display:block;padding:0;border:1px solid #fff;background:#000;cursor:zoom-in}.story .shots img{display:block;width:100%;height:auto}
+@media(max-width:700px){.story .shots{grid-template-columns:minmax(0,1fr)}.story-top{padding-bottom:36px}.story{padding:28px 16px 60px}.story>img{float:none;width:100%;margin:0 0 22px}}
 </style>
  <div class="story-top"><h1 id="storyTitle"></h1><time id="storyDate"></time></div>
  <article class="story" id="story"></article>
@@ -296,7 +308,8 @@ const PAGES={games:'Games','five-nights-at-major-combs-remastered':"Five Nights 
 /* the news stories: every card with a link becomes a page */
 const STORIES={}; document.querySelectorAll('.news article').forEach(a=>{const l=a.querySelector('h3 a'); if(l)STORIES[l.getAttribute('href').slice(1)]=a});
 const story=a=>{ $('#storyTitle').textContent=a.querySelector('h3').textContent; const t=a.querySelector('time'), d=$('#storyDate'); d.textContent=t.textContent; d.dateTime=t.dateTime;
- const i=a.querySelector('img').cloneNode(), full=a.querySelector('template'); i.removeAttribute('style'); $('#story').replaceChildren(i,...(full?[full.content.cloneNode(true)]:[...a.querySelectorAll('p')].map(p=>p.cloneNode(true)))) };
+ const i=a.querySelector('img').cloneNode(), full=a.querySelector('template'); i.removeAttribute('style'); $('#story').replaceChildren(i,...(full?[full.content.cloneNode(true)]:[...a.querySelectorAll('p')].map(p=>p.cloneNode(true))));
+ const big=[...$('#story').querySelectorAll('.shots img')]; big.forEach((p,i)=>{p.parentNode.setAttribute('aria-label','Enlarge: '+p.alt);p.parentNode.onclick=()=>{pics=big;pic(i);box.showModal()}}) };
 let homeY=0;   // where you were on the home page, to put you back there after a story
 const mark=h=>links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const tick=()=>{ head.classList.toggle('solid',scrollY>60);
