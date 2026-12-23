@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Five Nights at Major Combs</title>
 <meta name="description" content="Five Nights at Major Combs is a night-shift survival horror game for Windows by Mariner Studios.">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:wght@400;600&display=swap">
 <style>
 @font-face{font-family:Pixel;src:url(font/pixel_bold.ttf);font-display:block}
 :root{color-scheme:dark;--black:#000;--red:#c4150c;--deep:#240504;--bone:#f1ece4;--ash:#b9aea6;--head:88px;--display:"Bebas Neue",Impact,"Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
-body{margin:0;background:var(--black);color:var(--bone);font:18px/1.55 "Roboto Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--black);color:var(--bone);font:18px/1.55 "Roboto Condensed","Arial Narrow",sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{flex:1 0 auto;width:100%}   /* (the footer always sits at the bottom of the screen, even on a short page) */
 h1,h2,h3,p,ul{margin:0;padding:0}
 h2{font:400 clamp(46px,5vw,72px)/1 var(--display)}
 h3{font:400 29px/1.08 var(--display)}
@@ -249,7 +250,7 @@ footer img{width:84px}footer .yt{margin:0 -6px}
 footer div{max-width:1320px;margin:auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;font-size:15px;color:#d9c9c2}
 @media(max-width:900px){footer div{padding:14px 16px;gap:4px 20px;justify-content:flex-start}footer span:last-child{font-size:14px;line-height:1.4}}
 </style>
-<footer><div><img src="img/logo-mark.png" alt="Mariner Studios" width="520" height="288"><span>© 2026 Mariner Studios</span><a class="yt" href="https://www.youtube.com/@MarinerStudiosGames" target="_blank" rel="noopener" aria-label="Mariner Studios on YouTube"><svg viewBox="0 0 36 26" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h24a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Zm8 6v12l11-6Z"/></svg></a><span>A fan-made game inspired by Five Nights at Freddy's. Not affiliated with Scott Cawthon or Steel Wool Studios.</span></div></footer>
+<footer><div><img src="img/logo-mark.png" alt="Mariner Studios" width="520" height="288"><span>© 2026 Mariner Studios</span><a class="yt" href="https://www.youtube.com/@MarinerStudiosGames" target="_blank" rel="noopener" aria-label="Mariner Studios on YouTube"><svg viewBox="0 0 36 26" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h24a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Zm8 6v12l11-6Z"/></svg></a><span>A fan-made game inspired by Five Nights at Freddy's. Not affiliated with Scott Cawthon or Steel Wool Studios.<br><br>*home of the comb*</span></div></footer>
 
 <script>
 {
