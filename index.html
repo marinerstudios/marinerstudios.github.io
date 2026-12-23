@@ -32,7 +32,7 @@ h2,h3,nav a,.btn{text-transform:uppercase}
 <style>
 header{position:sticky;top:0;z-index:20;background:#000;transition:background .3s}
 .sub-page header:not(.solid){background:linear-gradient(#000c,#0000)}
-.view[hidden]{display:none}
+[hidden]{display:none!important}
 .bar{max-width:1320px;height:var(--head);margin:auto;padding:0 24px;display:flex;align-items:center;gap:36px}
 .logo{flex:none;width:112px}
 nav{flex:1}
@@ -209,7 +209,7 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
    <img src="img/teaser.webp" alt="Three soldiers staring out of the dark">
    <div><h2>Five Nights at Major Combs' Remastered</h2>
     <p>You're alone in a classroom with a laptop, a flashlight and a gas mask, and your shift runs from 12 AM to 6 AM. Watch twelve cameras, keep the music box wound and listen to the phone. Someone in the building knows you're there, and the door isn't locked.</p>
-    <a class="btn" id="get">DOWNLOAD SOON</a><small id="getNote">For Windows</small></div>
+    <div class="two"><a class="btn" id="get">DOWNLOAD SOON</a><a class="btn line" id="getMac" hidden>DOWNLOAD FOR MAC</a></div><small id="getNote">For Windows</small><small id="macNote" hidden></small></div>
   </div>
   <div class="pics">
    <button><img src="img/ss-office.webp" alt="The office at night, with the laptop open on the desk" loading="lazy"></button>
@@ -295,13 +295,15 @@ const cogs=$('#cogs'), cogEye=new IntersectionObserver(e=>e[0].isIntersecting&&!
 
 /* ---- the downloads ----
    Both games come from the newest Release of this GitHub repository, and start downloading without leaving the site:
-     the Remastered = Five-Nights-at-Major-Combs.zip      the original = the Setup .exe
+     the Remastered = Five-Nights-at-Major-Combs.zip      its Mac version = Five-Nights-at-Major-Combs-Mac.zip
+     the original = the Setup .exe
    Until a file is there, the Remastered says "Download soon" and the original opens its Google Drive page. */
 const REPO='maybemat/Five-Nights-at-Major-Combs-2';
 const size=n=>{const mb=n/1e6;return mb<995?Math.round(mb/10)*10+' MB':(mb/1000).toFixed(1)+' GB'};
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(d=>{
- const files=d&&d.assets||[], neu=files.find(a=>/combs.*\.zip$/i.test(a.name)), old=files.find(a=>/\.exe$/i.test(a.name));
+ const files=d&&d.assets||[], mac=files.find(a=>/mac\.zip$/i.test(a.name)), neu=files.find(a=>/combs.*\.zip$/i.test(a.name)&&a!==mac), old=files.find(a=>/\.exe$/i.test(a.name));
  if(neu){$('#get').href=neu.browser_download_url;$('#get').textContent='DOWNLOAD';$('#getNote').textContent=`For Windows, about ${size(neu.size)}. Unzip it, then open Five Nights at Major Combs.exe.`}
+ if(mac){$('#getMac').href=mac.browser_download_url;$('#getMac').hidden=$('#macNote').hidden=false;$('#get').textContent=neu?'DOWNLOAD FOR WINDOWS':'DOWNLOAD SOON';$('#macNote').textContent=`For Mac, about ${size(mac.size)}. Unzip it and open the game. If your Mac blocks it, go to System Settings > Privacy & Security and click Open Anyway.`}
  if(old){$('#ogGet').href=old.browser_download_url;$('#ogGet').removeAttribute('target');$('#ogNote').textContent=`For Windows, about ${size(old.size)}. The browser version may run slower.`}
 }).catch(()=>{});
 
