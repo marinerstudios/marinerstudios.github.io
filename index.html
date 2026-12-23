@@ -194,9 +194,10 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
 #minkaBox{position:relative;width:min(92vw,72vh);aspect-ratio:1}#minkaBox img{display:block;width:100%;height:100%}
 #minkaStatic{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.52;-webkit-mask:url(img/minka-static.webp) 0 0/100% 100%;mask:url(img/minka-static.webp) 0 0/100% 100%}   /* the mask is her shape: the static is heavy at the bottom and thins out toward her ears */
 #v-minka a{font:clamp(34px,7vh,64px)/1 Pixel,monospace;color:#fff;text-decoration:none;letter-spacing:.06em}
+#minkaBox{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}#v-minka a.said{font-size:min(clamp(34px,7vh,64px),6.2vw);white-space:nowrap}
 .minka-page{overflow:hidden;background:#000}
 </style>
-<div class="view" id="v-minka" hidden><div id="minkaBox"><img src="img/minka.webp?v=2" loading="lazy" width="1200" height="1200" alt="Minka the cat staring at you with glowing white eyes"><canvas id="minkaStatic" width="260" height="260" aria-hidden="true"></canvas></div><audio id="minkaSong" src="video/goodnight.mp3?v=2" loop preload="none"></audio><a href="#home">GO BACK</a></div>
+<div class="view" id="v-minka" hidden><div id="minkaBox"><img draggable="false" src="img/minka.webp?v=2" loading="lazy" width="1200" height="1200" alt="Minka the cat staring at you with glowing white eyes"><canvas id="minkaStatic" width="260" height="260" aria-hidden="true"></canvas></div><audio id="minkaSong" src="video/goodnight.mp3?v=2" loop preload="none"></audio><a href="#home">GO BACK</a></div>
 
 <!-- ==================== A NEWS STORY (filled in from its card on the home page) ==================== -->
 <div class="view" id="v-story" hidden>
@@ -346,7 +347,9 @@ let typed=''; addEventListener('keydown',e=>{ if(e.key.length!==1||e.ctrlKey||e.
 const song=$('#minkaSong'), snow=$('#minkaStatic').getContext('2d'), flakes=snow.createImageData(260,260); let snowing=0;
 const snowOnce=()=>{const d=flakes.data; for(let i=0;i<d.length;i+=4){const v=Math.random()**1.5*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255} snow.putImageData(flakes,0,0)};
 const play=()=>{ if(page==='minka'&&song.paused)song.play().catch(()=>{}) };   // (a browser can hold the sound until the first click or key)
-const minkaGo=()=>{ clearInterval(snowing); if(page==='minka'){snowOnce(); if(!calm)snowing=setInterval(snowOnce,50); song.currentTime=0; play()} else song.pause() };
+let pokes=0; const back=$('#v-minka a'), say=angry=>{back.textContent=angry?'I SAID GO BACK':'GO BACK'; back.classList.toggle('said',angry)};
+$('#minkaBox').onclick=()=>{ if(++pokes===5)say(true) };   // click her five times
+const minkaGo=()=>{ pokes=0; say(false); clearInterval(snowing); if(page==='minka'){snowOnce(); if(!calm)snowing=setInterval(snowOnce,50); song.currentTime=0; play()} else song.pause() };
 addEventListener('pointerdown',play); addEventListener('keydown',play);
 addEventListener('hashchange',go); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); go();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(a&&a.getAttribute('href')===location.hash){e.preventDefault(); if(page==='home'&&location.hash!=='#home')$(location.hash).scrollIntoView(); else scrollTo({top:0})}});
