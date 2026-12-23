@@ -188,6 +188,15 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
  </div></section>
 </div>
 
+<!-- ==================== MINKA (type her name anywhere on the site) ==================== -->
+<style>
+#v-minka:not([hidden]){position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(4vh,34px);overflow:hidden}
+#v-minka img{width:min(92vw,72vh);height:auto;aspect-ratio:1}
+#v-minka a{font:clamp(34px,7vh,64px)/1 Pixel,monospace;color:#fff;text-decoration:none;letter-spacing:.06em}
+.minka-page{overflow:hidden;background:#000}
+</style>
+<div class="view" id="v-minka" hidden><img src="img/minka.webp" loading="lazy" width="1200" height="1200" alt="Minka the cat staring at you with glowing white eyes"><a href="#home">GO BACK</a></div>
+
 <!-- ==================== A NEWS STORY (filled in from its card on the home page) ==================== -->
 <div class="view" id="v-story" hidden>
 <style>
@@ -307,7 +316,7 @@ const grain=()=>{for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im
 grain(); if(!calm)setInterval(()=>noise.classList.contains('hit')&&grain(),50);
 
 /* ---- pages: #games and the games in PAGES show their own page, anything else is a spot on the home page ---- */
-const PAGES={games:'Games','five-nights-at-major-combs-remastered':"Five Nights at Major Combs' Remastered",'five-nights-at-major-combs':"Five Nights at Major Combs'"}, links=[...document.querySelectorAll('nav a')], head=$('header'); let page='home', first=true;
+const PAGES={games:'Games',minka:'Minka','five-nights-at-major-combs-remastered':"Five Nights at Major Combs' Remastered",'five-nights-at-major-combs':"Five Nights at Major Combs'"}, links=[...document.querySelectorAll('nav a')], head=$('header'); let page='home', first=true;
 /* the news stories: every card with a link becomes a page */
 const STORIES={}; document.querySelectorAll('.news article').forEach(a=>{const l=a.querySelector('h3 a'); if(l)STORIES[l.getAttribute('href').slice(1)]=a});
 const story=a=>{ $('#storyTitle').textContent=a.querySelector('h3').textContent; const t=a.querySelector('time'), d=$('#storyDate'); d.textContent=t.textContent; d.dateTime=t.dateTime;
@@ -321,7 +330,7 @@ const tick=()=>{ head.classList.toggle('solid',scrollY>60);
 const tank=$('#tank'), still=()=>{const s=()=>tank.currentTime=6.5; tank.preload='auto'; tank.readyState?s():tank.addEventListener('loadedmetadata',s,{once:true}); tank.load&&!tank.readyState&&tank.load()};
 const tankGo=fresh=>{ if(page!=='games')tank.pause(); else if(calm)still(); else if(fresh){if(tank.readyState)tank.currentTime=0; tank.play().catch(e=>{if(e.name==='NotAllowedError')still()})} };
 const go=()=>{ const h=location.hash.slice(1), next=h in PAGES||h in STORIES?h:'home', moved=next!==page, wasStory=page in STORIES; page=next; if(page in STORIES)story(STORIES[page]);
- document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+(page in STORIES?'story':page)); document.body.classList.toggle('sub-page',page!=='home');
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+(page in STORIES?'story':page)); document.body.classList.toggle('sub-page',page!=='home'); document.body.classList.toggle('minka-page',page==='minka');
  document.title=page==='home'?'Mariner Studios':(PAGES[page]||$('#storyTitle').textContent)+' - Mariner Studios';
  if(page!=='five-nights-at-major-combs')$('#ogTrailer').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}','*');  // stop the trailer when you leave its page
  tankGo(moved||first);
@@ -329,6 +338,9 @@ const go=()=>{ const h=location.hash.slice(1), next=h in PAGES||h in STORIES?h:'
  else if(wasStory&&!first&&h!=='about'&&(h!=='home'||homeY))scrollTo({top:homeY,behavior:'instant'});
  else if(moved||first){const t=h&&document.getElementById(h); if(t&&h!=='home')t.scrollIntoView({behavior:'instant'}); else if(moved)scrollTo({top:0,behavior:'instant'})}
  first=false; tick() };
+/* type "minka" anywhere on the site */
+let typed=''; addEventListener('keydown',e=>{ if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return; typed=(typed+e.key.toLowerCase()).slice(-5);
+ if(typed.endsWith('mi'))new Image().src='img/minka.webp'; if(typed==='minka'){typed='';document.querySelectorAll('dialog[open]').forEach(d=>d.close());location.hash='minka'} });
 addEventListener('hashchange',go); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); go();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(a&&a.getAttribute('href')===location.hash){e.preventDefault(); if(page==='home'&&location.hash!=='#home')$(location.hash).scrollIntoView(); else scrollTo({top:0})}});
 
