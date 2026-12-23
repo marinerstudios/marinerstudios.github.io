@@ -115,17 +115,22 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
 .items article:first-child{padding-top:0}.items article:last-child{border:0;padding-bottom:0}
 .items img{aspect-ratio:1;object-fit:cover;background:#000}
 .items p{color:#dcd2ca;font-size:16px;line-height:1.5;margin-top:6px}
+.news article{position:relative}.news h3 a{text-decoration:none}.news h3 a::after{content:"";position:absolute;inset:0}
+.news article:hover h3 a,.news h3 a:focus-visible{color:#ff4a35}
 @media(max-width:900px){#news{padding:60px 16px}.news{grid-template-columns:minmax(0,1fr)}.items{grid-template-rows:none}.items article{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}.lead div{padding:20px}}
 </style>
+<!-- Every news card opens its own page: the link in its <h3> is that page's address (it has to be different for each one).
+     The page shows the card's picture, title, date and text. For a longer story, put <template><p>...</p></template> inside
+     the <article>, and the page shows that instead of the card's short text. -->
 <section id="news">
  <h2>The latest news</h2>
  <div class="news">
   <article class="lead"><img src="img/banner-square.webp" alt="Major Combs holding out his hat">
-   <div><h3>Major Combs gets a new look</h3><time datetime="2026-12-22">December 22, 2026</time><p>The Remastered art is here, with Major Combs relit in red and holding court on stage. You'll see it on the title banner and the game's new icon.</p></div></article>
+   <div><h3><a href="#major-combs-gets-a-new-look">Major Combs gets a new look</a></h3><time datetime="2026-12-22">December 22, 2026</time><p>The Remastered art is here, with Major Combs relit in red and holding court on stage. You'll see it on the title banner and the game's new icon.</p></div></article>
   <div class="items">
-   <article><img src="img/controller.webp" alt="Controller diagram" style="object-fit:contain"><div><h3>Controller support is in</h3><time datetime="2026-12">December 2026</time><p>Play the whole night from the couch. The button layout is in the controls menu.</p></div></article>
-   <article><img src="img/hero-menu-t2.webp" alt="Three soldiers in the dark" style="object-position:72% 50%"><div><h3>Custom Night has its own endings</h3><time datetime="2026-12">December 2026</time><p>Set everyone's level yourself. What you see at 6 AM depends on how far you pushed it.</p></div></article>
-   <article><img src="img/cam-library.webp" alt="A dark school library on camera"><div><h3>Twelve cameras to watch</h3><time datetime="2026-12">December 2026</time><p>From the auditorium to the media center. One of them doesn't have a name.</p></div></article>
+   <article><img src="img/controller.webp" alt="Controller diagram" style="object-fit:contain"><div><h3><a href="#controller-support-is-in">Controller support is in</a></h3><time datetime="2026-12">December 2026</time><p>Play the whole night from the couch. The button layout is in the controls menu.</p></div></article>
+   <article><img src="img/hero-menu-t2.webp" alt="Three soldiers in the dark" style="object-position:72% 50%"><div><h3><a href="#custom-night-has-its-own-endings">Custom Night has its own endings</a></h3><time datetime="2026-12">December 2026</time><p>Set everyone's level yourself. What you see at 6 AM depends on how far you pushed it.</p></div></article>
+   <article><img src="img/cam-library.webp" alt="A dark school library on camera"><div><h3><a href="#twelve-cameras-to-watch">Twelve cameras to watch</a></h3><time datetime="2026-12">December 2026</time><p>From the auditorium to the media center. One of them doesn't have a name.</p></div></article>
   </div>
  </div>
 </section>
@@ -168,6 +173,20 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
   <a class="cover" href="#five-nights-at-major-combs-remastered"><img src="img/game-cover.webp" alt="Five Nights at Major Combs' Remastered"><span class="btn">VISIT GAME</span></a>
   <a class="cover" href="#five-nights-at-major-combs"><img src="img/og-cover.webp" alt="Five Nights at Major Combs"><span class="btn">VISIT GAME</span></a>
  </div></section>
+</div>
+
+<!-- ==================== A NEWS STORY (filled in from its card on the home page) ==================== -->
+<div class="view" id="v-story" hidden>
+<style>
+.story-top{margin-top:calc(-1*var(--head));padding:calc(var(--head) + 46px) 24px 60px;background:#000 radial-gradient(90% 130% at 50% 0,#4a0b07,transparent 75%);border-bottom:1px solid #8a2a22;text-align:center}
+.story-top h1{max-width:900px;margin:0 auto 12px;font:400 clamp(42px,5vw,68px)/1.05 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.story{max-width:868px;margin:auto;padding:52px 24px 90px}.story::after{content:"";display:block;clear:both}
+.story img{float:left;width:min(418px,50%);height:auto;margin:4px 28px 18px 0;background:#000}
+.story p{margin-bottom:16px;color:#e6dcd4;font-size:20px;line-height:1.65}.story h2{margin:26px 0 12px;font-size:36px}
+@media(max-width:700px){.story-top{padding-bottom:36px}.story{padding:28px 16px 60px}.story img{float:none;width:100%;margin:0 0 22px}}
+</style>
+ <div class="story-top"><h1 id="storyTitle"></h1><time id="storyDate"></time></div>
+ <article class="story" id="story"></article>
 </div>
 
 <!-- ==================== THE GAME'S OWN PAGE ==================== -->
@@ -274,18 +293,24 @@ grain(); if(!calm)setInterval(()=>noise.classList.contains('hit')&&grain(),50);
 
 /* ---- pages: #games and the games in PAGES show their own page, anything else is a spot on the home page ---- */
 const PAGES={games:'Games','five-nights-at-major-combs-remastered':"Five Nights at Major Combs' Remastered",'five-nights-at-major-combs':"Five Nights at Major Combs'"}, links=[...document.querySelectorAll('nav a')], head=$('header'); let page='home', first=true;
+/* the news stories: every card with a link becomes a page */
+const STORIES={}; document.querySelectorAll('.news article').forEach(a=>{const l=a.querySelector('h3 a'); if(l)STORIES[l.getAttribute('href').slice(1)]=a});
+const story=a=>{ $('#storyTitle').textContent=a.querySelector('h3').textContent; const t=a.querySelector('time'), d=$('#storyDate'); d.textContent=t.textContent; d.dateTime=t.dateTime;
+ const i=a.querySelector('img').cloneNode(), full=a.querySelector('template'); i.removeAttribute('style'); $('#story').replaceChildren(i,...(full?[full.content.cloneNode(true)]:[...a.querySelectorAll('p')].map(p=>p.cloneNode(true)))) };
+let homeY=0;   // where you were on the home page, to put you back there after a story
 const mark=h=>links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const tick=()=>{ head.classList.toggle('solid',scrollY>60);
- if(page!=='home')return; let k='home'; for(const id of ['home','news','about'])if($('#'+id).getBoundingClientRect().top<innerHeight*.4)k=id; mark(k)};
+ if(page!=='home')return; homeY=scrollY; let k='home'; for(const id of ['home','news','about'])if($('#'+id).getBoundingClientRect().top<innerHeight*.4)k=id; mark(k)};
 /* Major's tank on the games page: starts from the beginning each visit. If it can't play by itself, it shows him facing you */
 const tank=$('#tank'), still=()=>{const s=()=>tank.currentTime=6.5; tank.preload='auto'; tank.readyState?s():tank.addEventListener('loadedmetadata',s,{once:true}); tank.load&&!tank.readyState&&tank.load()};
 const tankGo=fresh=>{ if(page!=='games')tank.pause(); else if(calm)still(); else if(fresh){if(tank.readyState)tank.currentTime=0; tank.play().catch(e=>{if(e.name==='NotAllowedError')still()})} };
-const go=()=>{ const h=location.hash.slice(1), next=h in PAGES?h:'home', moved=next!==page; page=next;
- document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+page); document.body.classList.toggle('sub-page',page!=='home');
- document.title=page==='home'?'Mariner Studios':PAGES[page]+' - Mariner Studios';
+const go=()=>{ const h=location.hash.slice(1), next=h in PAGES||h in STORIES?h:'home', moved=next!==page, wasStory=page in STORIES; page=next; if(page in STORIES)story(STORIES[page]);
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+(page in STORIES?'story':page)); document.body.classList.toggle('sub-page',page!=='home');
+ document.title=page==='home'?'Mariner Studios':(PAGES[page]||$('#storyTitle').textContent)+' - Mariner Studios';
  if(page!=='five-nights-at-major-combs')$('#ogTrailer').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}','*');  // stop the trailer when you leave its page
  tankGo(moved||first);
- if(page!=='home'){mark('games');scrollTo({top:0,behavior:'instant'})}
+ if(page!=='home'){mark(page in STORIES?'news':'games');scrollTo({top:0,behavior:'instant'})}
+ else if(wasStory&&!first&&h!=='about'&&(h!=='home'||homeY))scrollTo({top:homeY,behavior:'instant'});
  else if(moved||first){const t=h&&document.getElementById(h); if(t&&h!=='home')t.scrollIntoView({behavior:'instant'}); else if(moved)scrollTo({top:0,behavior:'instant'})}
  first=false; tick() };
 addEventListener('hashchange',go); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); go();
