@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#000000">
+<title>Five Nights at Major Combs' Remastered</title><link rel="icon" href="../favicon.ico">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+@font-face{font-family:px;src:url(../font/pixel_bold.ttf)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:px,monospace;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#canvas{position:fixed;inset:0;display:block;width:100%;height:100%;outline:0;touch-action:none}
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px max(20px,env(safe-area-inset-left));text-align:center;background:#000 linear-gradient(#000a,#000a);z-index:2}
+#cover:before{content:"";position:absolute;inset:0;background:url(../img/hero-combs.webp) center 25%/cover;opacity:.3;z-index:-1}
+h1{font-size:clamp(20px,4.4vw,44px);margin:0;font-weight:400}p{margin:0;font-size:clamp(13px,1.8vw,18px);line-height:1.5;color:#ccc;max-width:44em}
+button{font:inherit;font-size:clamp(18px,2.6vw,26px);background:#fff;color:#000;border:3px solid #fff;padding:12px 28px;cursor:pointer}
+#bar{width:min(420px,70vw);height:14px;border:3px solid #fff;display:none}#bar i{display:block;height:100%;width:0;background:#fff}a{color:#aaa}
+#turn{position:fixed;inset:0;z-index:3;background:#000e;display:none;align-items:center;justify-content:center;font-size:20px;text-align:center;padding:30px}
+@media(orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style></head><body>
+<canvas id="canvas" tabindex="0">Your browser can't show the game.</canvas>
+<div id="cover"><h1>Five Nights at Major Combs' Remastered</h1><p id="say"></p><div id="bar"><i></i></div><button id="go">LOAD THE GAME</button><p><a href="../#five-nights-at-major-combs-remastered">Back to the website</a></p></div>
+<div id="turn">Turn your phone sideways to play.</div>
+<script src="index.js"></script>
+<script>
+/* The game's data is one big file cut into pieces (GitHub takes at most 100 MB each). They are kept on the device after the first
+   time, and handed to the game as if they were one file. */
+const PARTS=[["game.00.bin", 41943040], ["game.01.bin", 41943040], ["game.02.bin", 41943040], ["game.03.bin", 41943040], ["game.04.bin", 14096492]], KEEP='fnamc-602976a061', TOTAL=PARTS.reduce((a,p)=>a+p[1],0), CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":181868652,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const $=s=>document.querySelector(s), mb=n=>Math.round(n/1e6)+' MB', say=t=>$('#say').textContent=t;
+const real=window.fetch.bind(window);
+async function piece(name){
+ let box=null; try{box=await caches.open(KEEP); const had=await box.match(name); if(had)return had}catch(e){}
+ for(let go=0;;go++){ try{ const r=await real(name+'?'+KEEP); if(!r.ok)throw Error(r.status); if(box)try{await box.put(name,r.clone())}catch(e){} return r }catch(e){ if(go>=3)throw e; await new Promise(f=>setTimeout(f,1500)) } }
+}
+window.fetch=(u,o)=>{ if(!/index\.pck/.test(String(u&&u.url||u)))return real(u,o);
+ let i=0,rd=null;
+ return Promise.resolve(new Response(new ReadableStream({async pull(c){ for(;;){ if(!rd){ if(i>=PARTS.length){c.close();return} rd=(await piece(PARTS[i++][0])).body.getReader() }
+   const {done,value}=await rd.read(); if(done){rd=null;continue} c.enqueue(value); return } }}),{status:200,headers:{'Content-Type':'application/octet-stream','Content-Length':String(TOTAL)}})) };
+(async()=>{ try{ for(const k of await caches.keys())if(k.startsWith('fnamc-')&&k!==KEEP)caches.delete(k) }catch(e){}
+ let had=0; try{ const b=await caches.open(KEEP); for(const p of PARTS)if(await b.match(p[0]))had+=p[1] }catch(e){}
+ say(had>=TOTAL?'Ready to load. It is already saved on this device.':`The first time downloads about ${mb(TOTAL-had+10e6)}, so use Wi-Fi. Best with headphones, in the dark.`) })();
+const bad=e=>{console.error(e); $('#bar').style.display='none'; $('#go').hidden=true; say('The game could not start: '+(e&&e.message||e)+'. Close your other tabs and reload this page.')};
+const missing=Engine.getMissingFeatures({threads:false}); let engine;
+if(missing.length)bad('this browser is missing '+missing.join(', '));
+$('#go').onclick=async()=>{
+ if(engine)return; $('#go').hidden=true; $('#bar').style.display='block'; say('Loading...');
+ CONFIG.fileSizes=CONFIG.fileSizes||{}; CONFIG.fileSizes['index.pck']=TOTAL;
+ engine=new Engine({...CONFIG,canvas:$('#canvas'),onProgress:(a,b)=>{const t=Math.max(b,TOTAL); $('#bar i').style.width=Math.min(100,a/t*100)+'%'; say('Loading... '+mb(a)+' of '+mb(t))}});
+ try{ await Promise.all([engine.init('index'),engine.preloadFile('index.pck','index.pck')]);
+  $('#bar').style.display='none'; say('Ready.'); const b=$('#go'); b.textContent='PLAY'; b.hidden=false;
+  b.onclick=()=>{ b.hidden=true;                                   /* (this tap is what lets the phone play sound) */
+   const root=document.documentElement; if(matchMedia('(pointer:coarse)').matches&&root.requestFullscreen)root.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation.lock('landscape')).catch(()=>{});
+   say('Starting...'); setTimeout(()=>engine.start({args:['--main-pack','index.pck']}).then(()=>{$('#cover').remove()},bad),60) } }catch(e){bad(e)} };
+document.addEventListener('gesturestart',e=>e.preventDefault());
+</script></body></html>
+

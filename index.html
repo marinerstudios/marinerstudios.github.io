@@ -209,7 +209,7 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
    <img src="img/teaser.webp" alt="Three soldiers staring out of the dark">
    <div><h2>Five Nights at Major Combs' Remastered</h2>
     <p>You're alone in a classroom with a laptop, a flashlight and a gas mask, and your shift runs from 12 AM to 6 AM. Watch twelve cameras, keep the music box wound and listen to the phone. Someone in the building knows you're there, and the door isn't locked.</p>
-    <div class="two"><a class="btn" id="get">DOWNLOAD SOON</a><a class="btn line" id="getMac" hidden>DOWNLOAD FOR MAC</a></div><small id="getNote">For Windows</small><small id="macNote" hidden></small></div>
+    <div class="two"><a class="btn" id="get">DOWNLOAD SOON</a><a class="btn line" id="getMac" hidden>DOWNLOAD FOR MAC</a><a class="btn line" id="getDroid" hidden>DOWNLOAD FOR ANDROID</a><a class="btn line" id="playWeb" hidden>PLAY IN BROWSER</a></div><small id="getNote">For Windows</small><small id="macNote" hidden></small><small id="droidNote" hidden></small><small id="webNote" hidden>In your browser, on iPhone, Android or a computer. Use Wi-Fi the first time, and turn your phone sideways.</small></div>
   </div>
   <div class="pics">
    <button><img src="img/ss-office.webp" alt="The office at night, with the laptop open on the desk" loading="lazy"></button>
@@ -296,6 +296,7 @@ const cogs=$('#cogs'), cogEye=new IntersectionObserver(e=>e[0].isIntersecting&&!
 /* ---- the downloads ----
    Both games come from the newest Release of this GitHub repository, and start downloading without leaving the site:
      the Remastered = Five-Nights-at-Major-Combs.zip      its Mac version = Five-Nights-at-Major-Combs-Mac.zip
+     its Android version = the .apk      its browser version = the play folder of this site (the button shows once that is there)
      the original = the Setup .exe
    Until a file is there, the Remastered says "Download soon" and the original opens its Google Drive page. */
 const REPO='maybemat/Five-Nights-at-Major-Combs-2';
@@ -304,8 +305,12 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.jso
  const files=d&&d.assets||[], mac=files.find(a=>/mac\.zip$/i.test(a.name)), neu=files.find(a=>/combs.*\.zip$/i.test(a.name)&&a!==mac), old=files.find(a=>/\.exe$/i.test(a.name));
  if(neu){$('#get').href=neu.browser_download_url;$('#get').textContent='DOWNLOAD';$('#getNote').textContent=`For Windows, about ${size(neu.size)}. Unzip it, then open Five Nights at Major Combs.exe.`}
  if(mac){$('#getMac').href=mac.browser_download_url;$('#getMac').hidden=$('#macNote').hidden=false;$('#get').textContent=neu?'DOWNLOAD FOR WINDOWS':'DOWNLOAD SOON';$('#macNote').textContent=`For Mac, about ${size(mac.size)}. Unzip it and open the game. If your Mac blocks it, go to System Settings > Privacy & Security and click Open Anyway.`}
+ const droid=files.find(a=>/\.apk$/i.test(a.name));
+ if(droid){$('#getDroid').href=droid.browser_download_url;$('#getDroid').hidden=$('#droidNote').hidden=false;$('#droidNote').textContent=`For Android, about ${size(droid.size)}. Open the file on your phone and allow the install when it asks.`}
  if(old){$('#ogGet').href=old.browser_download_url;$('#ogGet').removeAttribute('target');$('#ogNote').textContent=`For Windows, about ${size(old.size)}. The browser version may run slower.`}
 }).catch(()=>{});
+
+fetch('play/index.html',{method:'HEAD'}).then(r=>{if(r.ok){$('#playWeb').href='play/';$('#playWeb').hidden=$('#webNote').hidden=false}}).catch(()=>{});
 
 /* ---- screenshots: click to enlarge, arrows to flip through ---- */
 const box=$('#box'), shots=[...document.querySelectorAll('.pics img')]; let pics=[], n=0;
