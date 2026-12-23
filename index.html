@@ -195,7 +195,7 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
 #v-minka a{font:clamp(34px,7vh,64px)/1 Pixel,monospace;color:#fff;text-decoration:none;letter-spacing:.06em}
 .minka-page{overflow:hidden;background:#000}
 </style>
-<div class="view" id="v-minka" hidden><img src="img/minka.webp" loading="lazy" width="1200" height="1200" alt="Minka the cat staring at you with glowing white eyes"><a href="#home">GO BACK</a></div>
+<div class="view" id="v-minka" hidden><img src="img/minka.webp?v=2" loading="lazy" width="1200" height="1200" alt="Minka the cat staring at you with glowing white eyes"><a href="#home">GO BACK</a></div>
 
 <!-- ==================== A NEWS STORY (filled in from its card on the home page) ==================== -->
 <div class="view" id="v-story" hidden>
@@ -340,7 +340,7 @@ const go=()=>{ const h=location.hash.slice(1), next=h in PAGES||h in STORIES?h:'
  first=false; tick() };
 /* type "minka" anywhere on the site */
 let typed=''; addEventListener('keydown',e=>{ if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return; typed=(typed+e.key.toLowerCase()).slice(-5);
- if(typed.endsWith('mi'))new Image().src='img/minka.webp'; if(typed==='minka'){typed='';document.querySelectorAll('dialog[open]').forEach(d=>d.close());location.hash='minka'} });
+ if(typed.endsWith('mi'))new Image().src='img/minka.webp?v=2'; if(typed==='minka'){typed='';document.querySelectorAll('dialog[open]').forEach(d=>d.close());location.hash='minka'} });
 addEventListener('hashchange',go); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); go();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(a&&a.getAttribute('href')===location.hash){e.preventDefault(); if(page==='home'&&location.hash!=='#home')$(location.hash).scrollIntoView(); else scrollTo({top:0})}});
 
