@@ -116,6 +116,8 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
 .items img{aspect-ratio:1;object-fit:cover;background:#000}
 .items p{color:#dcd2ca;font-size:16px;line-height:1.5;margin-top:6px}
 .news article>div>p{display:none}   /* (the text only shows on the story's own page) */
+.news .blank{min-height:172px}   /* an empty spot for a future story */
+@media(max-width:900px){.news .blank{display:none}}
 .news article{position:relative}.news h3 a{text-decoration:none}.news h3 a::after{content:"";position:absolute;inset:0}
 .news article:hover h3 a,.news h3 a:focus-visible{color:#ff4a35}
 @media(max-width:900px){#news{padding:60px 16px}.news{grid-template-columns:minmax(0,1fr)}.items{grid-template-rows:none}.items article{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}.lead div{padding:20px}}
@@ -140,8 +142,8 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
    </template></article>
   <div class="items">
    <article><img src="img/controller.webp" alt="Controller diagram" style="object-fit:contain"><div><h3><a href="#controller-support-is-in">Controller support is in</a></h3><time datetime="2026-12">December 2026</time><p>Play the whole night from the couch. The button layout is in the controls menu.</p></div></article>
-   <article><img src="img/hero-menu-t2.webp" alt="Three soldiers in the dark" style="object-position:72% 50%"><div><h3><a href="#custom-night-has-its-own-endings">Custom Night has its own endings</a></h3><time datetime="2026-12">December 2026</time><p>Set everyone's level yourself. What you see at 6 AM depends on how far you pushed it.</p></div></article>
-   <article><img src="img/cam-library.webp" alt="A dark school library on camera"><div><h3><a href="#twelve-cameras-to-watch">Twelve cameras to watch</a></h3><time datetime="2026-12">December 2026</time><p>From the auditorium to the media center. One of them doesn't have a name.</p></div></article>
+   <div class="blank" aria-hidden="true"></div>
+   <div class="blank" aria-hidden="true"></div>
   </div>
  </div>
 </section>
