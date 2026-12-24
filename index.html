@@ -102,8 +102,8 @@ nav a:hover,nav a[aria-current]{color:#ff4a35}
 </section>
 
 <style>
-#news{background:var(--deep) radial-gradient(120% 70% at 20% 0,#4a0b07,transparent 70%);padding:84px 24px 76px}
-#news h2{text-align:center;margin-bottom:46px}
+#latest{background:var(--deep) radial-gradient(120% 70% at 20% 0,#4a0b07,transparent 70%);padding:84px 24px 76px}
+#latest h2{text-align:center;margin-bottom:46px}
 .news{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px}
 .lead{background:#000;display:flex;flex-direction:column}
 .lead img{aspect-ratio:1/.86;object-fit:cover;object-position:50% 30%}
@@ -116,16 +116,19 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
 .items img{aspect-ratio:1;object-fit:cover;background:#000}
 .items p{color:#dcd2ca;font-size:16px;line-height:1.5;margin-top:6px}
 .news article>div>p{display:none}   /* (the text only shows on the story's own page) */
+.more{display:flex;justify-content:center;margin-top:52px}
+.items article:nth-child(n+4){display:none}   /* (the home page shows the newest four, the News page shows all of them) */
 .news .blank{min-height:172px}   /* an empty spot for a future story */
 @media(max-width:900px){.news .blank{display:none}}
 .news article{position:relative}.news h3 a{text-decoration:none}.news h3 a::after{content:"";position:absolute;inset:0}
 .news article:hover h3 a,.news h3 a:focus-visible{color:#ff4a35}
-@media(max-width:900px){#news{padding:60px 16px}.news{grid-template-columns:minmax(0,1fr)}.items{grid-template-rows:none}.items article{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}.lead div{padding:20px}}
+@media(max-width:900px){#latest{padding:60px 16px}.news{grid-template-columns:minmax(0,1fr)}.items{grid-template-rows:none}.items article{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}.lead div{padding:20px}}
 </style>
-<!-- Every news card opens its own page: the link in its <h3> is that page's address (it has to be different for each one).
+<!-- The newest story is the "lead" one, the others follow in order. The News page (#news) fills itself in from these cards.
+     Every news card opens its own page: the link in its <h3> is that page's address (it has to be different for each one).
      The page shows the card's picture, title, date and text. For a longer story, put <template><p>...</p></template> inside
      the <article>, and the page shows that instead of the card's short text. -->
-<section id="news">
+<section id="latest">
  <h2>The latest news</h2>
  <div class="news">
   <article class="lead"><img src="img/news-gift.webp" alt="An officer in a peaked cap with a cigar holds out a gold wrapped present with a red bow and a tag that says From MarinerStudios" style="object-fit:contain">
@@ -158,6 +161,7 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
    </template></article>
   </div>
  </div>
+ <div class="more"><a class="btn" href="#news">MORE NEWS</a></div>
 </section>
 
 <style>
@@ -211,6 +215,27 @@ a.cover:hover .btn,a.cover:focus-visible .btn{opacity:1;transform:none}
 .minka-page{overflow:hidden;background:#000}
 </style>
 <div class="view" id="v-minka" hidden><div id="minkaBox"><img draggable="false" src="img/minka.webp?v=2" loading="lazy" width="1200" height="1200" alt="Minka the cat staring at you with glowing white eyes"><canvas id="minkaStatic" width="260" height="260" aria-hidden="true"></canvas></div><audio id="minkaSong" src="video/goodnight.mp3?v=2" loop preload="none"></audio><a href="#home">GO BACK</a></div>
+
+<!-- ==================== NEWS (filled in from the cards on the home page) ==================== -->
+<div class="view" id="v-news" hidden>
+<style>
+.news-top{margin-top:calc(-1*var(--head));padding:calc(var(--head) + 46px) 24px 76px;background:#000 radial-gradient(90% 130% at 50% 0,#4a0b07,transparent 75%);border-bottom:1px solid #8a2a22}
+.news-top h1{margin:0 0 40px;font:400 clamp(46px,5vw,72px)/1 var(--display);text-transform:uppercase;text-align:center}
+#newest{position:relative;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+#newest img{aspect-ratio:1/.8;object-fit:cover;background:#000;border:1px solid #fff}
+#newest h3{font-size:clamp(38px,4vw,58px);margin-bottom:10px}#newest .btn{position:relative;z-index:1;margin-top:26px}
+.news-more{padding:72px 24px 96px;background:var(--deep)}.news-more h2{text-align:center;margin-bottom:42px}
+#older{max-width:980px;margin:auto;display:grid;gap:28px}
+#older article{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#000;border:1px solid #8a2a22}
+#older img{aspect-ratio:4/3;object-fit:cover;background:#000}
+#older div{align-self:center;padding:32px 44px}#older h3{font-size:clamp(30px,2.9vw,40px);margin-bottom:10px}
+#v-news h3 a{text-decoration:none}#v-news h3 a::after{content:"";position:absolute;inset:0}
+#older article:hover{border-color:#ff4a35}#older article:hover h3 a,#newest:hover h3 a,#v-news h3 a:focus-visible{color:#ff4a35}
+@media(max-width:760px){.news-top{padding-bottom:48px}.news-top h1{margin-bottom:26px}#newest{grid-template-columns:minmax(0,1fr);gap:22px}.news-more{padding:48px 16px 60px}.news-more h2{margin-bottom:28px}#older{gap:20px}#older article{grid-template-columns:minmax(0,1fr)}#older div{padding:20px}}
+</style>
+ <div class="news-top"><h1>The latest news</h1><article id="newest"></article></div>
+ <section class="news-more"><h2>More news</h2><div id="older"></div></section>
+</div>
 
 <!-- ==================== A NEWS STORY (filled in from its card on the home page) ==================== -->
 <div class="view" id="v-story" hidden>
@@ -331,26 +356,30 @@ const grain=()=>{for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im
 grain(); if(!calm)setInterval(()=>noise.classList.contains('hit')&&grain(),50);
 
 /* ---- pages: #games and the games in PAGES show their own page, anything else is a spot on the home page ---- */
-const PAGES={games:'Games',minka:'Minka','five-nights-at-major-combs-remastered':"Five Nights at Major Combs' Remastered",'five-nights-at-major-combs':"Five Nights at Major Combs'"}, links=[...document.querySelectorAll('nav a')], head=$('header'); let page='home', first=true;
+const PAGES={games:'Games',news:'News',minka:'Minka','five-nights-at-major-combs-remastered':"Five Nights at Major Combs' Remastered",'five-nights-at-major-combs':"Five Nights at Major Combs'"}, links=[...document.querySelectorAll('nav a')], head=$('header'); let page='home', first=true;
 /* the news stories: every card with a link becomes a page */
 const STORIES={}; document.querySelectorAll('.news article').forEach(a=>{const l=a.querySelector('h3 a'); if(l)STORIES[l.getAttribute('href').slice(1)]=a});
+/* the News page: the newest story big, the others under it */
+document.querySelectorAll('.news article').forEach((a,i)=>{ const c=document.createElement('article'), w=document.createElement('div'), p=a.querySelector('img').cloneNode(); p.loading='lazy';
+ w.append(a.querySelector('h3').cloneNode(true),a.querySelector('time').cloneNode(true)); c.append(p,w);
+ if(i)$('#older').append(c); else { const b=document.createElement('a'); b.className='btn'; b.href=a.querySelector('h3 a').getAttribute('href'); b.textContent='READ MORE'; b.tabIndex=-1; const d=document.createElement('div'); d.append(b); w.append(d); $('#newest').append(p,w) } });
 const story=a=>{ $('#storyTitle').textContent=a.querySelector('h3').textContent; const t=a.querySelector('time'), d=$('#storyDate'); d.textContent=t.textContent; d.dateTime=t.dateTime;
  const i=a.querySelector('img').cloneNode(), full=a.querySelector('template'); i.removeAttribute('style'); $('#story').replaceChildren(i,...(full?[full.content.cloneNode(true)]:[...a.querySelectorAll('p')].map(p=>p.cloneNode(true))));
  const big=[...$('#story').querySelectorAll('.shots img')]; big.forEach((p,i)=>{p.parentNode.setAttribute('aria-label','Enlarge: '+p.alt);p.parentNode.onclick=()=>{pics=big;pic(i);box.showModal()}}) };
-let homeY=0;   // where you were on the home page, to put you back there after a story
+let homeY=0, newsY=0;   // where you were on the home page, to put you back there after a story
 const mark=h=>links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const tick=()=>{ head.classList.toggle('solid',scrollY>60);
- if(page!=='home')return; homeY=scrollY; let k='home'; for(const id of ['home','news','about'])if($('#'+id).getBoundingClientRect().top<innerHeight*.4)k=id; mark(k)};
+ if(page==='news')newsY=scrollY; if(page!=='home')return; homeY=scrollY; let k='home'; for(const id of ['home','latest','about'])if($('#'+id).getBoundingClientRect().top<innerHeight*.4)k=id; mark(k==='latest'?'news':k)};
 /* Major's tank on the games page: starts from the beginning each visit. If it can't play by itself, it shows him facing you */
 const tank=$('#tank'), still=()=>{const s=()=>tank.currentTime=6.5; tank.preload='auto'; tank.readyState?s():tank.addEventListener('loadedmetadata',s,{once:true}); tank.load&&!tank.readyState&&tank.load()};
 const tankGo=fresh=>{ if(page!=='games')tank.pause(); else if(calm)still(); else if(fresh){if(tank.readyState)tank.currentTime=0; tank.play().catch(e=>{if(e.name==='NotAllowedError')still()})} };
-const go=()=>{ const h=location.hash.slice(1), next=h in PAGES||h in STORIES?h:'home', moved=next!==page, wasStory=page in STORIES; page=next; if(page in STORIES)story(STORIES[page]);
+const go=()=>{ const h=location.hash.slice(1), next=h in PAGES||h in STORIES?h:'home', moved=next!==page, wasStory=page in STORIES, wasNews=page==='news'; page=next; if(page in STORIES)story(STORIES[page]);
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+(page in STORIES?'story':page)); document.body.classList.toggle('sub-page',page!=='home'); document.body.classList.toggle('minka-page',page==='minka'); if(moved||first)minkaGo();
  document.title=page==='home'?'Mariner Studios':(PAGES[page]||$('#storyTitle').textContent)+' - Mariner Studios';
  if(page!=='five-nights-at-major-combs')$('#ogTrailer').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}','*');  // stop the trailer when you leave its page
  tankGo(moved||first);
- if(page!=='home'){mark(page in STORIES?'news':'games');scrollTo({top:0,behavior:'instant'})}
- else if(wasStory&&!first&&h!=='about'&&(h!=='home'||homeY))scrollTo({top:homeY,behavior:'instant'});
+ if(page!=='home'){mark(page in STORIES||page==='news'?'news':'games');scrollTo({top:page==='news'&&wasStory?newsY:0,behavior:'instant'})}
+ else if(!first&&h!=='about'&&(wasStory&&(h!=='home'||homeY)||wasNews&&h!=='home'))scrollTo({top:homeY,behavior:'instant'});
  else if(moved||first){const t=h&&document.getElementById(h); if(t&&h!=='home')t.scrollIntoView({behavior:'instant'}); else if(moved)scrollTo({top:0,behavior:'instant'})}
  first=false; tick() };
 /* type "minka" anywhere on the site */
