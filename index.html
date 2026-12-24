@@ -178,14 +178,14 @@ time{color:#e8a79d;font-weight:600;font-size:15px}
 #about{display:grid;grid-template-columns:minmax(0,1fr) min(50vw,960px);background:#000}
 #about .t{padding:40px 24px 40px max(24px,7vw);align-self:center}
 #about h2{margin-bottom:22px}#about p{max-width:34em;margin-bottom:14px;color:#e6dcd4;font-size:18px}
-#about .p{aspect-ratio:6/5;background:#000}#about video{display:block;width:100%;height:100%}
-@media(max-width:900px){#about{grid-template-columns:minmax(0,1fr)}#about .t{padding:60px 16px 40px}}
+#about .p{aspect-ratio:6/5;background:#000}#about video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+@media(max-width:900px){#about{grid-template-columns:minmax(0,1fr)}#about .p{aspect-ratio:960/848}#about .t{padding:60px 16px 40px}}
 </style>
 <section id="about">
  <div class="t"><h2>About us</h2>
   <p>Mariner Studios is a <em>very official</em> student game studio. Five Nights at Major Combs is our personal depiction of the beloved horror franchise.</p>
   <p>We made the rooms, the characters, the voices and the bad dreams that go with them.</p><p><br><em>"Home of the Comb"</em></p></div>
- <div class="p"><video id="cogs" muted loop playsinline preload="metadata" poster="img/cogs.webp" src="video/cogs.mp4" aria-label="Steel cogs turning in red light"></video></div>
+ <div class="p"><video id="cogs" muted loop playsinline preload="metadata" poster="img/cogs.webp?v=2" src="video/cogs.mp4?v=2" aria-label="Steel cogs turning in red light"></video></div>
 </section>
 
 </div>
